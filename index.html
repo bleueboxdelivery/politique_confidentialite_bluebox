@@ -5,66 +5,503 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Politique de confidentialité – BlueBox Delivery</title>
   <style>
-    body { font-family: Arial, Helvetica, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    h1, h2 { line-height: 1.25; }
-    header { margin-bottom: 1.5rem; }
-    .note { background:#f6f8fa; padding: .75rem 1rem; border-radius: 8px; }
-    footer { margin-top: 2rem; font-size: .95rem; color:#555; }
-    ul { margin-top: .25rem; }
-    code { background:#f1f1f1; padding: .1rem .35rem; border-radius: 4px; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.7;
+      color: #2d3748;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 15s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(180deg); }
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .app-name {
+      font-size: 20px;
+      opacity: 0.95;
+      font-weight: 500;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .last-update {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 15px;
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .content {
+      padding: 50px 40px;
+    }
+
+    .intro-note {
+      background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 5px solid #667eea;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .intro-note p {
+      color: #4c51bf;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    h2 {
+      color: #667eea;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 40px 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #e0e7ff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before {
+      content: attr(data-icon);
+      font-size: 28px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #4a5568;
+    }
+
+    ul {
+      margin: 15px 0 20px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 12px 0 12px 40px;
+      position: relative;
+      line-height: 1.6;
+      color: #4a5568;
+    }
+
+    li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+      font-size: 20px;
+      background: #e0e7ff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    strong {
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    code {
+      background: #f7fafc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      color: #667eea;
+      font-size: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+    }
+
+    a:hover {
+      color: #764ba2;
+      border-bottom: 2px solid #764ba2;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      padding: 25px;
+      border-radius: 15px;
+      margin: 30px 0;
+      border: 2px solid #e2e8f0;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fef5e7 0%, #fff3cd 100%);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #f59e0b;
+      margin: 20px 0;
+    }
+
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #d4edda;
+      color: #155724;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      margin: 20px 0;
+      border: 2px solid #c3e6cb;
+    }
+
+    footer {
+      background: #2d3748;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e0;
+      font-size: 14px;
+      border-bottom: none;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      margin: 40px 0;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      header {
+        padding: 40px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .logo {
+        font-size: 36px;
+      }
+
+      .content {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #667eea;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+      opacity: 0;
+      transition: all 0.3s ease;
+      font-size: 24px;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+    }
+
+    .scroll-top:hover {
+      background: #764ba2;
+      transform: translateY(-5px);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Politique de confidentialité</h1>
-    <p><strong>Application&nbsp;:</strong> BlueBox Delivery</p>
-    <p><strong>Dernière mise à jour&nbsp;:</strong> 2025-10-29</p>
-  </header>
+  <div class="container">
+    <header>
+      <div class="logo">📦</div>
+      <h1>Politique de confidentialité</h1>
+      <div class="app-name">BlueBox Delivery</div>
+      <div class="last-update">📅 Dernière mise à jour : 29 octobre 2025</div>
+    </header>
 
-  <div class="note">
-    <p>Cette politique explique quelles données sont traitées par l’application et pourquoi. Elle répond aux exigences de Google Play (Politique de confidentialité &amp; fiche «&nbsp;Sécurité des données&nbsp;»).</p>
+    <div class="content">
+      <div class="intro-note">
+        <p>💡 <strong>Transparence avant tout :</strong> Cette politique explique clairement quelles données sont traitées par notre application et pourquoi. Nous respectons votre vie privée et nous conformons aux exigences de Google Play et du RGPD.</p>
+      </div>
+
+      <h2 data-icon="🏢">1. Responsable du traitement</h2>
+      <div class="contact-box">
+        <p><strong>Éditeur :</strong> BlueBox</p>
+        <p><strong>Contact support :</strong> <a href="mailto:bleueboxdelivery@gmail.com">bleueboxdelivery@gmail.com</a></p>
+        <p><strong>Type d'application :</strong> Service de livraison</p>
+      </div>
+
+      <h2 data-icon="📊">2. Données traitées</h2>
+      <p>Notre application traite un minimum de données pour assurer son bon fonctionnement. Voici ce qui peut être collecté :</p>
+      <ul>
+        <li><strong>Images et vidéos de la caméra</strong> : Utilisées uniquement pour scanner des colis, prendre des photos de livraison ou scanner des codes QR. Ces images restent sur votre appareil sauf si vous les envoyez explicitement.</li>
+        <li><strong>Données de localisation</strong> : Nécessaires pour optimiser les itinéraires de livraison et suivre les colis en temps réel (uniquement avec votre autorisation).</li>
+        <li><strong>Informations de compte</strong> : Nom, email, numéro de téléphone pour la gestion de votre compte.</li>
+        <li><strong>Données techniques</strong> : Journaux d'erreur et diagnostics pour améliorer la stabilité de l'application.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <p>⚠️ <strong>Important :</strong> Nous ne collectons JAMAIS de données personnelles à des fins marketing sans votre consentement explicite.</p>
+      </div>
+
+      <h2 data-icon="🎯">3. Finalités du traitement</h2>
+      <p>Vos données sont utilisées exclusivement pour :</p>
+      <ul>
+        <li>Fournir les fonctionnalités principales de livraison (scan, photo, suivi GPS)</li>
+        <li>Améliorer la qualité du service et corriger les bugs</li>
+        <li>Assurer la sécurité et prévenir les fraudes</li>
+        <li>Gérer votre compte et vos commandes</li>
+        <li>Vous informer des mises à jour importantes (notifications)</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <h2 data-icon="🔒">4. Partage des données</h2>
+      <div class="security-badge">
+        🛡️ Nous ne vendons JAMAIS vos données
+      </div>
+      <p>Vos données ne sont partagées avec des tiers que dans les cas suivants :</p>
+      <ul>
+        <li><strong>Services d'hébergement</strong> : Pour stocker vos données de manière sécurisée (serveurs conformes RGPD)</li>
+        <li><strong>Services de paiement</strong> : Pour traiter vos transactions de manière sécurisée</li>
+        <li><strong>Obligation légale</strong> : Si la loi nous y oblige (décision de justice, autorité compétente)</li>
+      </ul>
+      <p>Tous nos partenaires sont contractuellement tenus de respecter la confidentialité de vos données.</p>
+
+      <h2 data-icon="⏰">5. Conservation des données</h2>
+      <p>Nous conservons vos données uniquement le temps nécessaire :</p>
+      <ul>
+        <li><strong>Données de compte</strong> : Tant que votre compte est actif + 3 ans après fermeture (obligations légales)</li>
+        <li><strong>Photos de livraison</strong> : 90 jours après la livraison (preuves de livraison)</li>
+        <li><strong>Données de localisation</strong> : Supprimées après 30 jours</li>
+        <li><strong>Journaux techniques</strong> : 12 mois maximum</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <h2 data-icon="🔐">6. Sécurité des données</h2>
+      <p>Votre sécurité est notre priorité :</p>
+      <ul>
+        <li>Toutes les données sont <strong>chiffrées en transit (HTTPS/TLS)</strong></li>
+        <li>Les mots de passe sont <strong>hachés et salés</strong> (jamais stockés en clair)</li>
+        <li>Accès limité aux données selon le principe du moindre privilège</li>
+        <li>Sauvegardes régulières et sécurisées</li>
+        <li>Surveillance 24/7 des incidents de sécurité</li>
+      </ul>
+
+      <h2 data-icon="📱">7. Permissions Android requises</h2>
+      <p>L'application demande les autorisations suivantes :</p>
+      <ul>
+        <li><code>android.permission.CAMERA</code> : Pour scanner des colis et prendre des photos de livraison. <em>Vous devez accepter cette permission manuellement.</em></li>
+        <li><code>android.permission.ACCESS_FINE_LOCATION</code> : Pour le suivi GPS des livraisons en temps réel.</li>
+        <li><code>android.permission.INTERNET</code> : Pour communiquer avec nos serveurs.</li>
+        <li><code>android.permission.READ_EXTERNAL_STORAGE</code> : Pour joindre des photos existantes (optionnel).</li>
+      </ul>
+      <p>🔹 Vous pouvez révoquer ces permissions à tout moment dans les paramètres de votre appareil.</p>
+
+      <div class="divider"></div>
+
+      <h2 data-icon="⚖️">8. Vos droits (RGPD)</h2>
+      <p>Conformément au RGPD et aux lois sur la protection des données, vous disposez des droits suivants :</p>
+      <ul>
+        <li><strong>Droit d'accès</strong> : Obtenir une copie de vos données personnelles</li>
+        <li><strong>Droit de rectification</strong> : Corriger des données inexactes</li>
+        <li><strong>Droit à l'effacement</strong> : Demander la suppression de vos données</li>
+        <li><strong>Droit d'opposition</strong> : Vous opposer au traitement de vos données</li>
+        <li><strong>Droit à la portabilité</strong> : Recevoir vos données dans un format structuré</li>
+        <li><strong>Droit de retirer votre consentement</strong> : À tout moment</li>
+      </ul>
+      <div class="contact-box">
+        <p><strong>Pour exercer vos droits, contactez-nous :</strong></p>
+        <p>📧 Email : <a href="mailto:bleueboxdelivery@gmail.com">bleueboxdelivery@gmail.com</a></p>
+        <p>⏱️ Délai de réponse : 30 jours maximum</p>
+      </div>
+
+      <h2 data-icon="🔄">9. Modifications de cette politique</h2>
+      <p>Nous pouvons mettre à jour cette politique pour refléter les changements dans nos pratiques ou pour des raisons légales. En cas de modification substantielle, nous vous en informerons par :</p>
+      <ul>
+        <li>Notification dans l'application</li>
+        <li>Email à votre adresse enregistrée</li>
+        <li>Mise à jour de la date en haut de cette page</li>
+      </ul>
+
+      <h2 data-icon="❓">10. Questions fréquentes</h2>
+      <div class="highlight-box">
+        <p><strong>Q : Puis-je utiliser l'application sans accepter la caméra ?</strong><br>
+        R : Oui, mais certaines fonctionnalités (scan de colis) ne seront pas disponibles.</p>
+        
+        <p style="margin-top: 15px;"><strong>Q : Mes photos sont-elles partagées publiquement ?</strong><br>
+        R : Non, jamais. Elles sont uniquement visibles par vous et notre équipe support si nécessaire.</p>
+        
+        <p style="margin-top: 15px;"><strong>Q : Comment supprimer mon compte ?</strong><br>
+        R : Allez dans Paramètres > Mon compte > Supprimer le compte, ou contactez-nous par email.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 data-icon="📞">11. Contact et réclamations</h2>
+      <p>Pour toute question, préoccupation ou réclamation concernant vos données personnelles :</p>
+      <div class="contact-box">
+        <p><strong>Email principal :</strong> <a href="mailto:bleueboxdelivery@gmail.com">bleueboxdelivery@gmail.com</a></p>
+        <p><strong>Délégué à la protection des données (DPO) :</strong> dpo@bluebox.sn</p>
+        <p>Vous avez également le droit de déposer une plainte auprès de la Commission de Protection des Données Personnelles (CDP) du Sénégal.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <p style="font-size: 18px; margin-bottom: 10px;"><strong>BlueBox Delivery</strong></p>
+        <p style="opacity: 0.9;">Votre service de livraison de confiance 📦</p>
+        <div class="footer-links">
+          <a href="mailto:bleueboxdelivery@gmail.com">Contact</a>
+          <a href="#">Conditions d'utilisation</a>
+          <a href="#">Aide</a>
+        </div>
+        <p style="margin-top: 25px; opacity: 0.7; font-size: 14px;">© 2025 BlueBox – Tous droits réservés</p>
+      </div>
+    </footer>
   </div>
 
-  <h2>1. Responsable du traitement</h2>
-  <p>Editeur&nbsp;: <em>BlueBox</em> (remplacez par votre raison sociale le cas échéant)<br>
-     Contact&nbsp;: <a href="mailto:bleueboxdelivery@gmail.com">support@bluebox.example</a> (remplacez par votre email de support)</p>
+  <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
 
-  <h2>2. Données traitées</h2>
-  <p>L’application ne collecte pas de données personnelles identifiables à des fins marketing. Selon votre utilisation, les catégories suivantes peuvent être traitées localement sur l’appareil&nbsp;:</p>
-  <ul>
-    <li><strong>Images/Vidéos de la caméra</strong>&nbsp;: uniquement pour permettre la fonctionnalité (ex.&nbsp;prise de photo de colis, scan QR). Les images restent sur l’appareil sauf action explicite de l’utilisateur (ex.&nbsp;envoi d’un formulaire).</li>
-    <li><strong>Données techniques</strong>&nbsp;: journaux d’erreur et données de diagnostic afin d’améliorer la stabilité (le cas échéant).</li>
-  </ul>
+  <script>
+    const scrollTop = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        scrollTop.classList.add('visible');
+      } else {
+        scrollTop.classList.remove('visible');
+      }
+    });
 
-  <h2>3. Finalités</h2>
-  <ul>
-    <li>Fournir les fonctionnalités principales de l’application (ex.&nbsp;prise de photos, scan).</li>
-    <li>Assurer la sécurité et la prévention des fraudes.</li>
-    <li>Améliorer la qualité et corriger les anomalies.</li>
-  </ul>
-
-  <h2>4. Partage des données</h2>
-  <p>Nous ne vendons pas vos données. Les données ne sont partagées avec des tiers que si nécessaire au fonctionnement (par ex.&nbsp;services d’hébergement ou d’analytique), et uniquement dans le respect de la présente politique et de la réglementation applicable.</p>
-
-  <h2>5. Conservation</h2>
-  <p>Les données sont conservées le temps strictement nécessaire aux finalités décrites ci-dessus. Les images prises via la caméra ne sont transmises à nos serveurs qu’en cas d’action explicite de l’utilisateur (ex.&nbsp;validation d’un colis), et sont alors conservées selon les exigences métier.</p>
-
-  <h2>6. Sécurité</h2>
-  <p>Les données éventuellement transmises sont chiffrées en transit (HTTPS). L’accès est limité aux personnes autorisées.</p>
-
-  <h2>7. Permissions Android</h2>
-  <ul>
-    <li><code>android.permission.CAMERA</code>&nbsp;: utilisée pour prendre des photos ou scanner des codes. Non utilisée sans consentement explicite (l’utilisateur doit accorder l’autorisation).</li>
-  </ul>
-
-  <h2>8. Vos droits</h2>
-  <p>Conformément à la réglementation applicable, vous disposez d’un droit d’accès, de rectification, d’opposition et d’effacement. Pour exercer ces droits, contactez&nbsp;: <a href="mailto:bleueboxdelivery@gmail.com">support@bluebox.example</a>.</p>
-
-  <h2>9. Modifications</h2>
-  <p>Nous pouvons mettre à jour cette politique. La date de dernière mise à jour figure en haut du document.</p>
-
-  <footer>
-    <p>© 2025 BlueBox – Tous droits réservés.</p>
-  </footer>
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  </script>
 </body>
 </html>
